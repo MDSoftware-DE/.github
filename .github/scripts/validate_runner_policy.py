@@ -14,6 +14,8 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 WORKFLOW_SUFFIXES = {".yml", ".yaml"}
 REQUIRED_LABELS = {"self-hosted", "wolverine"}
+# Disposable runners in our own CI cluster. A class is the only label of its job.
+CLUSTER_CLASSES = {"md-klein"}
 HOSTED_LABEL_RE = re.compile(r"^(?:ubuntu|windows|macos)(?:-.+)?$", re.IGNORECASE)
 KEY_RE = re.compile(r"^([A-Za-z0-9_.-]+):(?:\s*(.*))?$")
 KNOWN_WOLVERINE_REUSABLES = {
@@ -123,6 +125,8 @@ def _display_labels(labels: Iterable[str]) -> str:
 
 
 def _labels_reason(labels: Sequence[str]) -> Optional[str]:
+    if len(labels) == 1 and labels[0] in CLUSTER_CLASSES:
+        return None
     normalized = {label.lower() for label in labels}
     hosted = sorted(label for label in labels if HOSTED_LABEL_RE.match(label))
     if hosted:
