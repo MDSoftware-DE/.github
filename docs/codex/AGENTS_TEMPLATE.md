@@ -18,7 +18,7 @@ Required rules:
 - Keep project-specific operations and architecture guidance in this file.
 - For workflow/process changes, document: Purpose, Current Status Snapshot, Last Change, Quick Test, Maintenance Rule.
 - Keep docs structure consistent: include `docs/README.md` (or `docs/index.md`), `docs/diagrams/`, `docs/runbooks/`, `docs/architecture/`, and `docs/AGENTS.md`.
-- Run every feasible Linux security, policy, quality, test, and build job on Wolverine with labels containing both `self-hosted` and `wolverine`.
+- Run every feasible Linux security, policy, quality, test, and build job on Wolverine with labels containing both `self-hosted` and `wolverine`, or in the CI cluster with `md-klein` as the only label.
 - Never add an automatic fallback to GitHub-hosted runners and never disable a required security or quality gate to avoid billing.
 - Central reusable workflows in `MDSoftware-DE/.github` must default to `["self-hosted","wolverine"]`; repository-specific labels may only refine that Wolverine pool.
 - Treat a queued job as a Wolverine capacity or availability incident. Do not silently change it to `ubuntu-latest`.

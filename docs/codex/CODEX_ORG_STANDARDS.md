@@ -45,7 +45,7 @@ Run `python .github/scripts/validate_runner_policy.py --repo-root . --repository
 
 ### Maintenance Rule
 
-Every feasible Linux job must resolve to labels containing both `self-hosted` and `wolverine`. Required gates remain enabled. Hosted execution requires an exact central allowlist entry with owner, approval reference, and review date.
+Every feasible Linux job must resolve to labels containing both `self-hosted` and `wolverine`, or to the CI cluster class `md-klein` as the only label. Required gates remain enabled. Hosted execution requires an exact central allowlist entry with owner, approval reference, and review date.
 
 ## Documentation Structure Baseline
 Documentation is standardized around these canonical paths:

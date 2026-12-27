@@ -65,6 +65,27 @@ class RunnerPolicyValidatorTests(unittest.TestCase):
         )
         self.assertEqual([], self.validate())
 
+    def test_accepts_cluster_class_as_only_label(self) -> None:
+        self.write_workflow(
+            "build.yml",
+            """jobs:
+  direct:
+    runs-on: md-klein
+    steps: []
+  central:
+    uses: MDSoftware-DE/.github/.github/workflows/quality-gate-reusable.yml@main
+    with:
+      runner_labels: '["md-klein"]'
+""",
+        )
+        self.assertEqual([], self.validate())
+
+    def test_rejects_unknown_or_combined_cluster_class(self) -> None:
+        for value in ("md-other", "[md-klein, ubuntu-latest]", "[md-klein, self-hosted]"):
+            with self.subTest(value=value):
+                self.write_workflow("build.yml", f"jobs:\n  build:\n    runs-on: {value}\n    steps: []\n")
+                self.assertEqual(1, len(self.validate()))
+
     def test_rejects_ubuntu_latest(self) -> None:
         self.write_workflow(
             "build.yml",
